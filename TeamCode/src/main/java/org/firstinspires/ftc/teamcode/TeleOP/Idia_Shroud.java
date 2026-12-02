@@ -26,13 +26,13 @@ public class Idia_Shroud extends OpMode {
     @Override
     public void loop() {
 
-        lefty.setPower(gamepad1.left_stick_y);
+        lefty.setPower(gamepad1.left_stick_y/2.66);
         righteousness.setPower(gamepad1.right_stick_y);
         if (gamepad1.right_trigger == 0) {
-            sky.setPower(-gamepad1.left_trigger);
+            sky.setPower(-gamepad1.left_trigger/2);
         }
         if (gamepad1.left_trigger == 0) {
-            sky.setPower(gamepad1.right_trigger);
+            sky.setPower(gamepad1.right_trigger/2);
         }
 
     }

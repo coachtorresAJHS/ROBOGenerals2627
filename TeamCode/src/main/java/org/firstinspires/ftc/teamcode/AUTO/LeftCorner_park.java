@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.AUTO;
 
+import static android.os.SystemClock.sleep;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -27,8 +29,7 @@ public class LeftCorner_park extends OpMode {
         //telemetry.addLine("hello");
         S.init(hardwareMap);
         state = "1";
-        S.S3(.7);
-        S.S4(.3);
+
     }
 
     @Override
@@ -46,13 +47,31 @@ public class LeftCorner_park extends OpMode {
         switch (state) {
             case "1":
                 drive.FWD(0.3);
-                if (Y_pos >= 8) {
+                sleep(1000);
                     drive.stopplease();
-                    state = "stop";
+                    state = "2";
+
+                break;
+            case "2":
+                drive.T_L(0.3);
+                if (H_pos >= 45){
+                    drive.stopplease();
+                    state = "3";
                 }
+                break;
+            case "3":
+                sleep(10000); // adjust based of how long it take pather to tilt
+                shoot();
+                state = "end";
+
                 break;
         }
 
     }
+    private void shoot(){
+        m.L(0.68);
+        sleep(200);
+        m.T(1);
+        m.IT(1);}
 
 }

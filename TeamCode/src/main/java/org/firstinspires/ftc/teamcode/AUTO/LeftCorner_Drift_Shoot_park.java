@@ -29,8 +29,7 @@ public class LeftCorner_Drift_Shoot_park extends OpMode {
         //telemetry.addLine("hello");
         S.init(hardwareMap);
         state = "1";
-        S.S3(.7);
-        S.S4(.3);
+
     }
 
     @Override

@@ -138,12 +138,12 @@ public class RobotTeleopTank_Iterative extends OpMode{
         rightClaw.setPosition(MID_SERVO - clawOffset);
 
         // Use gamepad buttons to move the arm up (Y) and down (A)
-        if (gamepad1.y)
+        /*if (gamepad1.y)
             leftArm.setPower(ARM_UP_POWER);
         else if (gamepad1.a)
             leftArm.setPower(ARM_DOWN_POWER);
         else
-            leftArm.setPower(0.0);
+            leftArm.setPower(0.0);*/
 
         // Send telemetry message to signify robot running;
         telemetry.addData("claw",  "Offset = %.2f", clawOffset);

@@ -113,12 +113,12 @@ public class ConceptExternalHardwareClass extends LinearOpMode {
 
             // Use gamepad buttons to move arm up (Y) and down (A)
             // Use the MOTOR constants defined in RobotHardware class.
-            if (gamepad1.y)
+            /*if (gamepad1.y)
                 arm = robot.ARM_UP_POWER;
             else if (gamepad1.a)
                 arm = robot.ARM_DOWN_POWER;
             else
-                arm = 0;
+                arm = 0;*/
 
             robot.setArmPower(arm);
 

@@ -49,9 +49,9 @@ public class SensorSparkFunOTOS extends LinearOpMode {
             SparkFunOTOS.Pose2D pos = myOtos.getPosition();
 
             // Reset the tracking if the user requests it
-            if (gamepad1.y) {
-                myOtos.resetTracking();
-            }
+            //if (gamepad1.y) {
+             //   myOtos.resetTracking();
+            //}
 
             // Re-calibrate the IMU if the user requests it
             if (gamepad1.x) {

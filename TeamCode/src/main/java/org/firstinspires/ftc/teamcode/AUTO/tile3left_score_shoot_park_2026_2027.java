@@ -29,8 +29,7 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
         //telemetry.addLine("hello");
         S.init(hardwareMap);
         state = "1";
-        S.S3(.7);
-        S.S4(.3);
+
     }
 
     @Override
@@ -48,10 +47,11 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
         switch (state) {
 
             case "1":
-
                 // shoot all 4 ball  and turn on transfer
+                S.S3(0.88/2); // port 2 black
+                S.S4(0.39); // port 3 white
                shoot();
-               sleep(3000); // change this on  friday make sure that this is enough  to luanch all 4 balls
+               sleep(5000); // change this on  friday make sure that this is enough  to luanch all 4 balls
                 state = "2";
                 break;
 
@@ -76,23 +76,23 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
                 }
                 break;
             case "4":
-                //drift right for 38 in
+                //drift right for 38 in // drift too far
                 drive.D_R(0.4);
-                if (X_pos >= 31) {
+                if (X_pos >= 34) {
                     drive.stopplease();
                     state = "5";
                 }
                 break;
             case "5":
                 //  lower the gate
-                S.S3(1);
-                S.S4(0);
+               //   S.S3(1);
+               //  S.S4(0);
                 state = "6";
                 break;
             case "6":
                 // intake power -1 and transfer
                 m.T(0.5);
-                m.IT(-1);
+                m.IT(1);
                 state = "7";
                 break;
             case "7":
@@ -119,25 +119,7 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
                     state = "9b";
                 }
                 break;
-            case "9":
-                //  go back for 124 in
-                drive.FWD(-0.5);
-                if (o.getPosition()[1] >= start_y + 95 - 24) {
-                    drive.stopplease();
-                    state = "10";
-                }
-                break;
-            case "10":
-                //  -45 angle
-                drive.T_L(0.3);
-                if (H_pos <= 360 - 140) {
-                    drive.stopplease();
-                    state = "11";
-                }
-                break;
-            case "11":
-                // 11 shoot all four balls
-                break;
+
             case "9b":
                 drive.T_L(0.15);
                 if (H_pos >= -50 & H_pos <= 0) {
@@ -151,22 +133,25 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
                 m.L(0);
                 m.IT(0);
                 m.T(0);
+                drive.FWD_Time(-0.50,3);
                 state = "11b";
                 break;
             case "11b":
                 drive.T_L(0.15);
-                if (H_pos >= 0) {
+                if (H_pos >= -15) {
                     drive.stopplease();
                     state = "12b";
                 }
                 break;
             case "12b":
                 drive.FWD(0.7);
-                if (Y_pos >= 100){ // how far to park front side of box  coach torres
+                if (Y_pos >= 72.5){ // how far to park front side of box  coach torres
                     drive.stopplease();
                     state = "13b";
                 }
                 break;
+
+
 
             // 11 shoot all four balls
             // 12  drift right for 12 in
@@ -174,8 +159,8 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
     }
 
     private void shoot(){
-        m.L(0.68); // change this on friday or find the perfect speed
-        sleep(200);
+        m.L(0.61); // change this on friday or find the perfect speed
+        sleep(2500);
         m.T(1);
         m.IT(1);
     }

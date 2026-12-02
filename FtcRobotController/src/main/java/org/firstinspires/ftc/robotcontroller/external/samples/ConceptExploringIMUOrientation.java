@@ -98,12 +98,12 @@ public class ConceptExploringIMUOrientation extends LinearOpMode {
         while (!isStopRequested()) {
 
             // Check to see if Yaw reset is requested (Y button)
-            if (gamepad1.y) {
+            /*if (gamepad1.y) {
                 telemetry.addData("Yaw", "Resetting\n");
                 imu.resetYaw();
             } else {
                 telemetry.addData("Yaw", "Press Y (triangle) on Gamepad to reset.\n");
-            }
+            }*/
 
             // Check to see if new Logo Direction is requested
             if (gamepad1.left_bumper || gamepad1.right_bumper) {

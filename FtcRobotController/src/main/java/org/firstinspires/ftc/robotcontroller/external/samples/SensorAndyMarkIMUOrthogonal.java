@@ -121,12 +121,12 @@ public class SensorAndyMarkIMUOrthogonal extends LinearOpMode
             telemetry.addData("IMU orientation", "Logo=%s   I2C=%s\n ", logoDirection, i2cDirection);
 
             // Check to see if heading reset is requested.
-            if (gamepad1.y) {
+            /*if (gamepad1.y) {
                 telemetry.addData("Yaw", "Resetting\n");
                 imu.resetYaw();
             } else {
                 telemetry.addData("Yaw", "Press Y (triangle) on Gamepad to reset\n");
-            }
+            }*/
 
             // Retrieve rotational angles and velocities.
             YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
