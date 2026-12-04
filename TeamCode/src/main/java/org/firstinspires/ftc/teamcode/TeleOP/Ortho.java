@@ -29,6 +29,9 @@ public class Ortho extends OpMode {
         double CurPos [] = O.getPosition();
         double X_Pos = CurPos[0];
         double Y_pos = CurPos [1];
+        double tickspersec = M.launcher.getVelocity();
+        double rpm = (tickspersec/28)*60;
+        telemetry.addData("RPM",rpm);
         telemetry.addData("XPos:",X_Pos);
         telemetry.addData("YPos", Y_pos);
 
@@ -37,16 +40,16 @@ public class Ortho extends OpMode {
         //M.L(gamepad2.right_trigger);
         M.IT(-gamepad2.left_trigger);
         if (gamepad2.a){
-            M.L(0.60);
+            M.L(0.44);
         }
         if (gamepad2.b){
-            M.L(1);
+            M.L(0.41);
         }
         if (gamepad2.x){
-            M.L(0.70);
+            M.L(0.43);
         }
         if (gamepad2.y){
-            M.L(0.65);
+            M.L(0.42);
         }
         if (gamepad2.dpad_up){
             M.L(0.51);}

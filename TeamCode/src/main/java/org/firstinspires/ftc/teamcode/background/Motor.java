@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.background;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
@@ -11,7 +12,7 @@ public class Motor {
     private DcMotor LeftFront;
     private DcMotor RightBack;
     private DcMotor LeftBack;
-    private DcMotor launcher;
+    public DcMotorEx launcher;
     private DcMotor InTake;
     private DcMotor transfer;
 
@@ -22,7 +23,7 @@ public class Motor {
         LeftFront = hwMap.get(DcMotor.class,"LeftFront");
         RightBack = hwMap.get(DcMotor.class,"RightBack");
         LeftBack = hwMap.get(DcMotor.class,"LeftBack");
-        launcher = hwMap.get(DcMotor.class,"launcher");
+        launcher = hwMap.get(DcMotorEx.class,"launcher");
         InTake = hwMap.get(DcMotor.class,"InTake");
         transfer = hwMap.get(DcMotor.class,"transfer");
 
