@@ -45,8 +45,11 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
         switch (state) {
 
             case "1":
+                shoot();
                 drive.T_L(0.3);
-                if (H_pos >= 32) {drive.stopplease();
+                if (H_pos >= 32) {
+                    shoot();
+                    drive.stopplease();
                         state= "2";
 
 
@@ -80,7 +83,7 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
                 break;
             case "6":
                 drive.FWD(0.3);
-                if (Y_pos >= 13){
+                if (X_pos >= -13){
                     drive.stopplease();
                     state = "7";
                 }
@@ -94,27 +97,57 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
             break;
             case "8":
                 m.IT(0.3);
+                sleep(1000);
+                m.T(0.5);
                 sleep(2000);
+                m.T(0);
+                sleep(500);
+                m.IT(0);
                 state = "9";
                 break;
             case "9":
                 state = "10";
-                drive.FWD(-0.3);
+                drive.FWD(-0.3); // negative m
                 if (X_pos >= 4){
                     drive.stopplease();
                 }
                 break;
             case "10":
                 drive.D_R(0.3);
-                    if (Y_pos >= 7){
+                    if (Y_pos >= 71){
                         drive.stopplease();
                         state = "11";
                     }
                     break;
-                    case "11"
-
-
-
+            case "11":
+                drive.T_L(0.5);
+                if (H_pos >= 157){
+                    drive.stopplease();
+                    state = "12";
+                }
+                break;
+            case "12":
+                shoot();
+                sleep(3000); // change this on  friday make sure that this is enough  to luanch all 4 balls
+                 m.L(0);
+                  m.IT(0);
+                  m.T(0);
+                  state = "13";
+                  break;
+            case "13":
+                drive.T_L(0.3);
+                if (H_pos >= 38){
+                    drive.stopplease();
+                    state = "14";
+                    break;
+                }
+            case "14":
+                drive.FWD(-0.3); //  when negitve then backwards
+                if (X_pos >= 4){
+                    drive.stopplease();
+                    state = "15";
+                }
+                break;
 
 
         }
@@ -123,7 +156,14 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
 
 
 
-    }
 
+
+    }
+    private void shoot(){
+        m.L(0.51); // change this on friday or find the perfect speed
+        sleep(2500);
+        m.T(1);
+        m.IT(1);
+    }
 
 }

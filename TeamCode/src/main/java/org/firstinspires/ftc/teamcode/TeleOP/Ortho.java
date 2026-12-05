@@ -40,25 +40,25 @@ public class Ortho extends OpMode {
         //M.L(gamepad2.right_trigger);
         M.IT(-gamepad2.left_trigger);
         if (gamepad2.a){
-            M.L(0.44);
+            M.L(0.415);
         }
         if (gamepad2.b){
-            M.L(0.41);
+            M.L(0.42);
         }
         if (gamepad2.x){
             M.L(0.43);
         }
         if (gamepad2.y){
-            M.L(0.42);
+            M.L(0.41);
         }
         if (gamepad2.dpad_up){
-            M.L(0.51);}
+            M.L(0.39);}
         if (gamepad2.dpad_down){
-            M.L(0.50);}
+            M.L(0.40);}
         if (gamepad2.dpad_left){
-            M.L(0.47);}
+            M.L(0.37);}
         if (gamepad2.dpad_right) {
-            M.L(0.53);
+            M.L(0.38);
         }
         if (gamepad2.left_bumper)
             M.L(0);
