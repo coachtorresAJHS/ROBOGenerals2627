@@ -66,6 +66,9 @@ public class pid_test extends OpMode {
         telemetry.addData("setRpm",setRpm);
         if (currentRpm >= setRpm) {
             setVelocity = setVelocity -100;
+        } else if (currentRpm < setRpm) {
+            setVelocity = setVelocity +100;
+
         }
         launcher.setVelocity(setVelocity);
         }
