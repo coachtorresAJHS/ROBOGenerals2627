@@ -48,7 +48,6 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
                 shoot();
                 drive.T_L(0.3);
                 if (H_pos >= 32) {
-                    shoot();
                     drive.stopplease();
                         state= "2";
 
@@ -160,10 +159,13 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
 
     }
     private void shoot(){
-        m.L(0.51); // change this on friday or find the perfect speed
+        m.L(0.61); // change this on friday or find the perfect speed
         sleep(2500);
         m.T(1);
         m.IT(1);
+        m.L(0);
+        m.T(0);
+        m.IT(0);
     }
 
 }
