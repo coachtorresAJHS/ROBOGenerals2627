@@ -70,7 +70,7 @@ public class LeftCorner_Drift_Shoot_park extends OpMode {
     }
     private void shoot(){
         m.L(0.68);
-        sleep(200);
+        sleep(2000);
         m.T(1);
         m.IT(1);
     }
