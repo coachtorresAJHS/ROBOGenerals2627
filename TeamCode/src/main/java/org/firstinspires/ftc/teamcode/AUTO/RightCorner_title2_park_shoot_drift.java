@@ -32,45 +32,53 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
         double X_pos = CurrPos[0];
         double Y_pos = CurrPos[1];
         double H_pos = CurrPos[2];
-        telemetry.addLine(state);
+        telemetry.addData("state", state);
         telemetry.addData("XPos", X_pos);
         telemetry.addData("YPos", Y_pos);
         telemetry.addData("Angle", H_pos);
 
         switch (state){
             case "1":
-                sleep(7000);
+             //   sleep(7000);
                 state = "2";
+                telemetry.addData("state", state);
                 break;
 
             case "2":
                 shoot();
                 state = "3";
+                telemetry.addData("state", state);
                 break;
 
             case "3":
                 drive.FWD(0.3);
-                if (X_pos >= 48){
+                if (Y_pos <= -15){
                     drive.stopplease();
                     state = "4";
+                    telemetry.addData("state", state);
             }
+                break;
             case "4":
-                drive.T_L(0.3);
-                if (H_pos >= 152){
+               drive.T_L(0.3);
+                if (H_pos >= 132){
+                    telemetry.addData("state", state);
                     drive.stopplease();
                     state = "5";
+
                 }
                 break;
             case "5":
-                S.S3(0.28);
-                S.S4(0.57);
+                S.S3(0.23);
+                S.S4(0.75);// figure out which servor is whitch
                 state = "6";
+                telemetry.addData("state", state);
                 break;
             case "6":
                 drive.FWD(0.3);
-                if (Y_pos >= 143){
+                if (Y_pos >= -8){
                     drive.stopplease();
                     state = "7";
+                    telemetry.addData("state", state);
                 }
                 break;
             case "7":
@@ -79,6 +87,7 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                    drive.stopplease();
 
                    state = "8B";
+                   telemetry.addData("state", state);
             }
                 break;
             case "8B":
@@ -90,12 +99,14 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                 sleep(500);
                 m.IT(0);
                 state = "8";
+                telemetry.addData("state", state);
                 break;
             case "8":
                 drive.FWD(-0.5);
                 if (Y_pos >= 46.25){
                     drive.stopplease();
                     state = "9";
+                    telemetry.addData("state", state);
                 }
                 break;
             case "9":
@@ -103,6 +114,7 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                 if (H_pos >= 180){
                     drive.stopplease();
                     state = "10";
+                    telemetry.addData("state", state);
                 }
                 break;
             case "10:":
@@ -110,6 +122,7 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                 if (X_pos >= 12){
                     drive.stopplease();
                     state = "11";
+                    telemetry.addData("state", state);
                 }
                 break;
             case "11":
@@ -117,11 +130,13 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                 if (Y_pos >= 144){
                     drive.stopplease();
                     state = "12";
+                    telemetry.addData("state", state);
                 }
                 break;
             case "12":
                 shoot();
                 state = "13";
+                telemetry.addData("state", state);
                 break;
             case "13":
                 
