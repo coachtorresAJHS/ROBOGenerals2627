@@ -48,7 +48,7 @@ public class pid_test extends OpMode {
     public void loop() {
         double tickspersec = launcher.getVelocity();
         double rpm = calculateRpm(tickspersec);
-        double setRpm = 2100;
+        double setRpm = 2400;
         telemetry.addData("RPM",rpm);
         shoot(setRpm);
 
@@ -65,9 +65,9 @@ public class pid_test extends OpMode {
         telemetry.addData("currentRpm",currentRpm);
         telemetry.addData("setRpm",setRpm);
         if (currentRpm >= setRpm) {
-            setVelocity = setVelocity -100;
+            setVelocity = setVelocity -10;
         } else if (currentRpm < setRpm) {
-            setVelocity = setVelocity +100;
+            setVelocity = setVelocity +10;
 
         }
         launcher.setVelocity(setVelocity);

@@ -68,8 +68,8 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                 }
                 break;
             case "5":
-                S.S3(0.23);
-                S.S4(0.75);// figure out which servor is whitch
+                S.S3(0); // left servo
+                S.S4(1);// right servo
                 state = "6";
                 telemetry.addData("state", state);
                 break;
@@ -82,8 +82,8 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                 }
                 break;
             case "7":
-                drive.FWD(-0.3);
-               if (X_pos >= 0.75){
+                drive.FWD(-0.1);
+               if (Y_pos <= 0.75){
                    drive.stopplease();
 
                    state = "8B";
