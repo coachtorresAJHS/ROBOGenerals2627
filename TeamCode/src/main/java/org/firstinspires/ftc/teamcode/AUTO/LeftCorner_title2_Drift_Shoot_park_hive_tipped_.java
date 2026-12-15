@@ -29,6 +29,10 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
         //telemetry.addLine("hello");
         S.init(hardwareMap);
         state = "1";
+
+
+
+
     }
 
     public void loop() {

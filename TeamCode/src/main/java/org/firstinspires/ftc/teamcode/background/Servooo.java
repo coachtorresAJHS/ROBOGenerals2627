@@ -8,8 +8,8 @@ public class Servooo {
     private CRServo Servo1;
     private CRServo Servo2;
     private Servo Servo3;
-    private Servo Servo4;
-    private Servo Servo5;
+    private Servo RSAB;
+    private Servo LSAB;
     private Servo Servo6;
   //  private CRServo Servo7;
    // private CRServo Servo8;
@@ -18,8 +18,8 @@ public class Servooo {
         Servo1 = hwMap.get(CRServo.class, "Servo1");
         Servo2 = hwMap.get(CRServo.class, "Servo2");
         Servo3 = hwMap.get(Servo.class, "Servo3");
-        Servo4 = hwMap.get(Servo.class, "Servo4");
-        Servo5 = hwMap.get(Servo.class, "Servo5");
+        RSAB = hwMap.get(Servo.class, "LSAB");
+        LSAB = hwMap.get(Servo.class, "RSAB");
         Servo6 = hwMap.get(Servo.class, "Servo6");
        // Servo7 = hwMap.get(CRServo.class, "Servo7");
        // Servo8 = hwMap.get(CRServo.class, "Servo8");
@@ -33,14 +33,14 @@ public class Servooo {
     }
     public void S3 (double pos){
         //Servo3.setPosition(pos);  // TEMP TEST GARRISON
-        Servo5.setPosition(pos);
+        Servo3.setPosition(pos);
     }
     public void S4 (double pos){
         //Servo4.setPosition(pos); //TEMP TEST GARRISON
-        Servo6.setPosition(pos);
+        RSAB.setPosition(pos);
     }
     public void S5 (double power){
-        Servo5.setPosition(power);
+        LSAB.setPosition(power);
     }
     public void S6 (double power){
         Servo6.setPosition(power);

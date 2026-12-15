@@ -11,7 +11,7 @@ public class Motor {
     private DcMotor RightFront;
     private DcMotor LeftFront;
     private DcMotor RightBack;
-    private DcMotor LeftBack;
+    private DcMotor LeftBack; //sensor_otos
     public DcMotorEx launcher;
     private DcMotor InTake;
     private DcMotor transfer;

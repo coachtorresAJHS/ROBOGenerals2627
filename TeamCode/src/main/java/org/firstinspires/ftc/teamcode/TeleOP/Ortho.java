@@ -67,15 +67,14 @@ public class Ortho extends OpMode {
             M.T(0);
         }
 
-        // S.S3(0.88);// 1 is all the way to the floor  half is .88 up is 0.7
-        // S.S4(0.12); // 0 is all the way to the floor up is .3  half is .12
-        if (gamepad1.x) { // rasie
+
+        if (gamepad1.x) { // raise
            S.S3(0.28);
            S.S4(0.57);
         }
         if (gamepad1.b) {
-            S.S3(0.44); // port 2 black right
-            S.S4(0.39); // port 3 white left
+            S.S3(0.65); // port 2 black right postivo
+            S.S4(0.38); // port 3 white left  negativo
         }
        // if (gamepad1.x) { //  half way
          //   S.S3(.22);
