@@ -49,7 +49,7 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
             case "1":
                 // shoot all 4 ball  and turn on transfer
                 S.S3(0.88/2); // port 2 black
-                S.S4(0.39); // port 3 white
+                S.RSAB(0.39); // port 3 white
                shoot();
                sleep(5000); // change this on  friday make sure that this is enough  to luanch all 4 balls
                 state = "2";
@@ -86,7 +86,7 @@ public class tile3left_score_shoot_park_2026_2027 extends OpMode
             case "5":
                 //  lower the gate
                //   S.S3(1);
-               //  S.S4(0);
+               //  S.RSAB(0);
                 state = "6";
                 break;
             case "6":

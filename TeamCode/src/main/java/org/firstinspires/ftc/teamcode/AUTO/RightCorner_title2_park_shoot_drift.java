@@ -69,7 +69,7 @@ public class RightCorner_title2_park_shoot_drift extends OpMode {
                 break;
             case "5":
                 S.S3(0); // left servo
-                S.S4(1);// right servo
+                S.RSAB(1);// right servo
                 state = "6";
                 telemetry.addData("state", state);
                 break;

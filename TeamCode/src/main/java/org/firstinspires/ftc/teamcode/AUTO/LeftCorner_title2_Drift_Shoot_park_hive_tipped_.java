@@ -81,7 +81,7 @@ public class LeftCorner_title2_Drift_Shoot_park_hive_tipped_ extends OpMode {
                 break;
             case "5":
                 S.S3(0.28);
-                S.S4(0.57);
+                S.RSAB(0.57);
                 state = "6";
                 break;
             case "6":

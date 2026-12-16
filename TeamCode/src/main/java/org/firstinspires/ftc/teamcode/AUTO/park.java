@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.AUTO;
 
 import static android.os.SystemClock.sleep;
 
-import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -66,7 +65,7 @@ public class park extends OpMode {
 
             case "Pick up ball":
                 S.S3(1);
-                S.S4(0);
+                S.RSAB(0);
                 m.L(0);
                 drive.FWD(0.3);
                 m.IT(-1);

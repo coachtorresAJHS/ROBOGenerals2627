@@ -8,8 +8,8 @@ public class Servooo {
     private CRServo Servo1;
     private CRServo Servo2;
     private Servo Servo3;
-    private Servo RSAB;
-    private Servo LSAB;
+    public Servo RSAB;
+    public Servo LSAB;
     private Servo Servo6;
   //  private CRServo Servo7;
    // private CRServo Servo8;
@@ -25,6 +25,7 @@ public class Servooo {
        // Servo8 = hwMap.get(CRServo.class, "Servo8");
       //  Servo4.setDirection(Servo.Direction.REVERSE);
     }
+
     public void S1 (double pos){
         Servo1.setPower(pos);
     }
@@ -35,11 +36,12 @@ public class Servooo {
         //Servo3.setPosition(pos);  // TEMP TEST GARRISON
         Servo3.setPosition(pos);
     }
-    public void S4 (double pos){
+    public void RSAB(double pos){
         //Servo4.setPosition(pos); //TEMP TEST GARRISON
         RSAB.setPosition(pos);
+
     }
-    public void S5 (double power){
+    public void LSAB (double power){
         LSAB.setPosition(power);
     }
     public void S6 (double power){

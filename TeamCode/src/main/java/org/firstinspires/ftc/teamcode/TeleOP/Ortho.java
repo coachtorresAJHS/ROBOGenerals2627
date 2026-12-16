@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.TeleOP;
 
+import static android.os.SystemClock.sleep;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -14,6 +16,7 @@ public class Ortho extends OpMode {
     Motor M = new Motor();
     OTOS O = new OTOS();
     Servooo S = new Servooo();
+    double SetRPM = 0;
     @Override
     public void init() {
         trollie.init(hardwareMap);
@@ -29,11 +32,15 @@ public class Ortho extends OpMode {
         double CurPos [] = O.getPosition();
         double X_Pos = CurPos[0];
         double Y_pos = CurPos [1];
+        double LPos = S.LSAB.getPosition();
+        double RPos = S.RSAB.getPosition();
         //double tickspersec = M.launcher.getVelocity();
         //double rpm = (tickspersec/28)*60;
         //telemetry.addData("RPM",rpm);
         telemetry.addData("XPos:",X_Pos);
         telemetry.addData("YPos", Y_pos);
+        telemetry.addData("LeftArm",LPos);
+        telemetry.addData("LRightArm",RPos);
 
 
         trollie.drive(-gamepad1.left_stick_y,gamepad1.left_stick_x, gamepad1.right_stick_x);
@@ -42,21 +49,19 @@ public class Ortho extends OpMode {
         double tickspersec = M.launcher.getVelocity();
         double rpm = calculateRpm(tickspersec);
         telemetry.addData("RPM",rpm);
-        if (gamepad2.a) {shoot(2400);}
-        if (gamepad2.y) {shoot(2300);}
-        if (gamepad2.b) {shoot(2200);}
-        if (gamepad2.x) {shoot(2100);}
-        if (gamepad2.dpad_right) {shoot(2000);}
-        if (gamepad2.dpad_left) {shoot(1900);}
-        if (gamepad2.dpad_up) {shoot(1800);}
-        if (gamepad2.dpad_down) {shoot(1700);}
+        shoot(SetRPM);
+        if (gamepad2.a) {
+            SetRPM = SetRPM + 50;
+            sleep(3000);
+        }
+        if (gamepad2.y) {SetRPM = 1600;}
         if (gamepad2.right_bumper) {shoot(0);}
 
         // PLAYER 1 CONTROLS
 
         M.IT(-gamepad1.left_trigger);
         if (gamepad1.y){
-            shoot(2100);
+            SetRPM = 2100;
         }
 
         if (gamepad1.right_trigger!=0){
@@ -69,16 +74,16 @@ public class Ortho extends OpMode {
 
 
         if (gamepad1.x) { // raise
-           S.S3(0.28);
-           S.S4(0.57);
+           S.LSAB(0);
+           S.RSAB(1);
         }
         if (gamepad1.b) {
-            S.S3(0.65); // port 2 black right postivo
-            S.S4(0.38); // port 3 white left  negativo
+            S.LSAB(.27); // port 2 black right postivo
+            S.RSAB(.7); // port 3 white left  negativo
         }
        // if (gamepad1.x) { //  half way
          //   S.S3(.22);
-          //  S.S4(.1);
+          //  S.RSAB(.1);
         }
     private double calculateRpm (double tickspersec){
         double rpm = (tickspersec/28)*60;
