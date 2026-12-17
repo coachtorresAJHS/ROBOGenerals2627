@@ -45,5 +45,8 @@ public class OTOS {
         SparkFunOTOS.Pose2D pos = myOtos.getPosition();
         return new double[]{-pos.x, pos.y, pos.h};
     }
+    public void RESETSENSOR(){
+        myOtos.resetTracking();
+    }
 
 }

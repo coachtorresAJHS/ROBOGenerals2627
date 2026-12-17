@@ -5,6 +5,7 @@ import static android.os.SystemClock.sleep;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.background.AprilTagWebcame;
 import org.firstinspires.ftc.teamcode.background.Motor;
 import org.firstinspires.ftc.teamcode.background.OTOS;
 import org.firstinspires.ftc.teamcode.background.Robot_drive;
@@ -16,6 +17,7 @@ public class Ortho extends OpMode {
     Motor M = new Motor();
     OTOS O = new OTOS();
     Servooo S = new Servooo();
+    AprilTagWebcame Webcam = new AprilTagWebcame();
     double SetRPM = 0;
     @Override
     public void init() {
@@ -23,6 +25,8 @@ public class Ortho extends OpMode {
         M.init(hardwareMap);
         O.init(hardwareMap);
         S.init(hardwareMap);
+        Webcam.init(hardwareMap,this.telemetry);
+
 
 
     }
@@ -41,6 +45,7 @@ public class Ortho extends OpMode {
         telemetry.addData("YPos", Y_pos);
         telemetry.addData("LeftArm",LPos);
         telemetry.addData("LRightArm",RPos);
+        Webcam.displayTelemetru();
 
 
         trollie.drive(-gamepad1.left_stick_y,gamepad1.left_stick_x, gamepad1.right_stick_x);
@@ -74,12 +79,10 @@ public class Ortho extends OpMode {
 
 
         if (gamepad1.x) { // raise
-           S.LSAB(0);
-           S.RSAB(1);
+            S.ABUp();
         }
         if (gamepad1.b) {
-            S.LSAB(.27); // port 2 black right postivo
-            S.RSAB(.7); // port 3 white left  negativo
+            S.ABDown();
         }
        // if (gamepad1.x) { //  half way
          //   S.S3(.22);

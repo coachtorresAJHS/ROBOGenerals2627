@@ -26,6 +26,14 @@ public class Servooo {
       //  Servo4.setDirection(Servo.Direction.REVERSE);
     }
 
+    public void ABDown(){
+        LSAB(.27); // port 2 black right postivo
+        RSAB(.7);
+    }
+    public void ABUp(){
+        LSAB(0);
+        RSAB(1);
+    }
     public void S1 (double pos){
         Servo1.setPower(pos);
     }
